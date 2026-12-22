@@ -1,0 +1,86 @@
+.awareness-nav {
+  box-sizing: border-box;
+}
+
+.awareness-support-grid {
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .awareness-nav {
+    height: auto !important;
+    min-height: 68px;
+    padding: 10px 16px !important;
+  }
+
+  .awareness-nav > div:last-child {
+    gap: 6px !important;
+  }
+
+  .awareness-nav .btn {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .awareness-hero {
+    padding: 56px 20px 64px !important;
+  }
+
+  .awareness-hero h1 {
+    font-size: 36px !important;
+  }
+
+  .awareness-stats,
+  .awareness-types,
+  .awareness-process,
+  .awareness-support,
+  .awareness-faq,
+  .awareness-cta,
+  .awareness-footer {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .awareness-support-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .awareness-cta > div:last-child {
+    flex-wrap: wrap !important;
+  }
+
+  .awareness-cta .btn {
+    max-width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .awareness-nav {
+    align-items: flex-start !important;
+  }
+
+  .awareness-nav > div:first-child > div:last-child {
+    display: none;
+  }
+
+  .awareness-nav > div:last-child {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .awareness-hero h1 {
+    font-size: 30px !important;
+  }
+
+  .awareness-hero p {
+    font-size: 15px !important;
+  }
+
+  .awareness-types h2,
+  .awareness-process h2,
+  .awareness-faq h2,
+  .awareness-cta h2 {
+    font-size: 24px !important;
+  }
+}
