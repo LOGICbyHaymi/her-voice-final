@@ -14,6 +14,7 @@ export default function PresidentDashboard() {
   const [reportMap, setReportMap] = useState({})
   const [investigatorMap, setInvestigatorMap] = useState({})
   const [loading, setLoading] = useState(true)
+  const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
     Promise.all([
@@ -33,6 +34,11 @@ export default function PresidentDashboard() {
 
   const pending = forwarded.filter(c => c.status === 'AWAITING PRESIDENTIAL APPROVAL')
   const approved = forwarded.filter(c => c.status === 'RECOMMENDATION APPROVED')
+  const normalizedSearch = searchTerm.trim().toLowerCase()
+  const matchesSearch = c =>
+    `${c.referenceNumber || ''} ${c.title || ''}`.toLowerCase().includes(normalizedSearch)
+  const filteredPending = pending.filter(matchesSearch)
+  const filteredApproved = approved.filter(matchesSearch)
 
   return (
     <DashboardLayout title="President Dashboard">
@@ -50,6 +56,18 @@ export default function PresidentDashboard() {
         <StatCard icon={<FileText size={22} />} label="Total Reports" value={forwarded.length} color="#0f2d5e" bg="#eff6ff" />
       </div>
 
+      <div className="card card-padded" style={{ marginBottom: 24 }}>
+        <label htmlFor="president-report-search" className="form-label">Search presidential reviews</label>
+        <input
+          id="president-report-search"
+          type="search"
+          className="form-input"
+          placeholder="Search by case title or reference"
+          value={searchTerm}
+          onChange={event => setSearchTerm(event.target.value)}
+        />
+      </div>
+
       {/* ── Pending Approval ── */}
       <div className="card" style={{ marginBottom: 24 }}>
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)' }}>
@@ -62,8 +80,11 @@ export default function PresidentDashboard() {
             )}
           </h3>
         </div>
-        {loading ? <LoadingSpinner /> : pending.length === 0 ? (
-          <EmptyState title="No reports awaiting approval" message="Reports forwarded by Gender Affairs will appear here." />
+        {loading ? <LoadingSpinner /> : filteredPending.length === 0 ? (
+          <EmptyState
+            title={normalizedSearch ? 'No matching reports awaiting approval' : 'No reports awaiting approval'}
+            message={normalizedSearch ? 'Try another case title or reference.' : 'Reports forwarded by Gender Affairs will appear here.'}
+          />
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table className="data-table">
@@ -78,7 +99,7 @@ export default function PresidentDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {pending.map(c => {
+                {filteredPending.map(c => {
                   const report = reportMap[c.id]
                   const inv = report ? investigatorMap[report.investigatorId] : null
                   return (
@@ -123,8 +144,11 @@ export default function PresidentDashboard() {
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)' }}>
           <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-text-primary)' }}>Approval History</h3>
         </div>
-        {loading ? null : approved.length === 0 ? (
-          <EmptyState title="No approvals yet" message="Cases you have approved will appear here." />
+        {loading ? null : filteredApproved.length === 0 ? (
+          <EmptyState
+            title={normalizedSearch ? 'No matching approved reports' : 'No approvals yet'}
+            message={normalizedSearch ? 'Try another case title or reference.' : 'Cases you have approved will appear here.'}
+          />
         ) : (
           <div style={{ overflowX: 'auto' }}>
             <table className="data-table">
@@ -139,7 +163,7 @@ export default function PresidentDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {approved.map(c => {
+                {filteredApproved.map(c => {
                   const report = reportMap[c.id]
                   const inv = report ? investigatorMap[report.investigatorId] : null
                   return (
